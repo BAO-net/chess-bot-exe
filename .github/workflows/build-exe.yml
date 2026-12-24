@@ -4,6 +4,8 @@ on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -32,3 +34,10 @@ jobs:
         with:
           name: ChessBot-Windows
           path: dist/ChessBot.exe
+      - name: Publish public GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: ChessBot Windows (Latest)
+          files: dist/ChessBot.exe
+          make_latest: "true"
